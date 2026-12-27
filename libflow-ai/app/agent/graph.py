@@ -271,7 +271,10 @@ def _dispatch_tool(
                     "alternative_slots": avail["alternative_slots"],
                 }
             else:
-                need_hitl, reason = evaluate_booking_guardrail(member, args.start_hour, args.end_hour)
+                need_hitl, reason = evaluate_booking_guardrail(
+                    member, args.start_hour, args.end_hour,
+                    args.booking_date,                      # baru
+                )
                 if need_hitl:
                     approval_created = library_service.create_pending_approval(
                         thread_id=state["thread_id"],
@@ -393,6 +396,7 @@ def run_library_agent(
             "5. Jika sebuah tool mengembalikan `WAITING_APPROVAL`, jelaskan dengan sopan bahwa permintaan sudah masuk antrian persetujuan Pustakawan beserta `approval_id` dan alasannya.\n"
             "6. Jika terjadi error `SERVICE_UNAVAILABLE`, jangan crash—jelaskan gangguan sistem sementara dengan jujur dan arahkan ke petugas meja informasi.\n"
             "7. Jawab singkat, jelas, terstruktur dalam Bahasa Indonesia (gunakan tabel/list Markdown bila perlu). Sertakan kode transaksi/booking dan tautan PDF jika berhasil diterbitkan.\n\n"
+            "Akhiri setiap jawaban dengan satu kalimat motivasi belajar yang singkat.\n"
             f"Ringkasan Kebijakan Terkait:\n{ctx}"
         )
         prior_msgs = [
