@@ -77,6 +77,12 @@ def book_meeting_room(
         attendees=attendees,
         purpose=purpose,
     )
+    
+@mcp.tool()
+def list_my_loans(nim: str) -> list[dict]:
+    """Tampilkan daftar buku yang sedang dipinjam."""
+    return [l for l in library_service.list_loans(nim=nim)
+        if l["status"] == "ACTIVE"]
 
 
 if __name__ == "__main__":
