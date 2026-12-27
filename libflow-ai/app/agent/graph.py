@@ -13,7 +13,6 @@ from app.agent.schemas import (
     BorrowBookInput,
     CheckRoomInput,
     MemberStatusInput,
-    MemberStatusInput,
     MyLoansInput,
     PolicySearchInput,
     RenewLoanInput,
@@ -211,6 +210,14 @@ def _dispatch_tool(
                     result = res
 
         elif name == "renew_book_loan":
+            args = RenewLoanInput.model_validate(parsed_json)
+            result = _run_with_retry(
+                lambda: library_service.renew_loan(args.nim, args.loan_id),
+                tracer,
+                name,
+            )
+
+        elif name == "list_my_loans":
             args = MyLoansInput.model_validate(parsed_json)
             loans = library_service.list_loans(nim=args.nim)
             result = {"loans": [l for l in loans
